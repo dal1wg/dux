@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "DATABASE_UNAVAILABLE",
+    "message": "metadata database is unavailable",
+    "retryable": true
+  },
+  "request_id": "req-04"
+}

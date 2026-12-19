@@ -1,0 +1,36 @@
+{
+  "data": {
+    "items": [
+      {
+        "id": "10000000-0000-4000-8000-000000000041",
+        "request_id": "req-discovery-01",
+        "actor_id": "10000000-0000-4000-8000-000000000010",
+        "actor_name": "dba-a",
+        "action": "discovery.submit",
+        "target_id": "20000000-0000-4000-8000-000000000001",
+        "target_type": "workflow_run",
+        "idc_id": "10000000-0000-4000-8000-000000000001",
+        "project_id": "",
+        "result": "success",
+        "reason_code": "",
+        "occurred_at": "2026-12-18T08:01:00Z"
+      },
+      {
+        "id": "10000000-0000-4000-8000-000000000042",
+        "request_id": "req-denied-01",
+        "actor_id": "10000000-0000-4000-8000-000000000010",
+        "actor_name": "dba-a",
+        "action": "discovery.submit",
+        "target_id": "10000000-0000-4000-8000-000000000099",
+        "target_type": "host",
+        "idc_id": "10000000-0000-4000-8000-000000000009",
+        "project_id": "",
+        "result": "denied",
+        "reason_code": "OUT_OF_SCOPE",
+        "occurred_at": "2026-12-18T08:00:30Z"
+      }
+    ],
+    "next_cursor": null
+  },
+  "request_id": "req-audit-01"
+}

@@ -1,0 +1,11 @@
+/bin/
+/dux
+dist/
+*.exe
+*.test
+*.out
+coverage.*
+dist/
+dist/
+runtimes/
+.DS_Store

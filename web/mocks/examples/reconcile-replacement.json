@@ -1,0 +1,9 @@
+{
+  "data": {
+    "instance_id": "42000000-0000-4000-8000-000000000003",
+    "decision": "replacement",
+    "new_instance_id": "42000000-0000-4000-8000-000000000004",
+    "binding_version": 1
+  },
+  "request_id": "req-reconcile-replacement-01"
+}

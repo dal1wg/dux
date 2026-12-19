@@ -1,0 +1,44 @@
+{
+  "data": {
+    "version": "0.1.0-dev",
+    "role": "api",
+    "roles": ["api"],
+    "started_at": "2026-12-17T08:00:00Z",
+    "uptime_seconds": 42,
+    "ready": true,
+    "features": {
+      "automation": false,
+      "data": false,
+      "deployment": false,
+      "discovery": true,
+      "monitoring": false,
+      "operations": false,
+      "self_service": false
+    },
+    "dependencies": {
+      "database": {
+        "status": "ok",
+        "driver": "postgres",
+        "migrations": {
+          "current_version": 1,
+          "driver": "postgres",
+          "latest_version": 1,
+          "applied_count": 1,
+          "pending_count": 0,
+          "compatible": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "migrations": {
+      "driver": "postgres",
+      "current_version": 1,
+      "latest_version": 1,
+      "applied_count": 1,
+      "pending_count": 0,
+      "compatible": true,
+      "reason": "ok"
+    }
+  },
+  "request_id": "req-03"
+}

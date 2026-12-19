@@ -1,0 +1,24 @@
+{
+  "server": {
+    "role": "all",
+    "listen": "127.0.0.1:8080",
+    "shutdown_timeout_seconds": 10
+  },
+  "database": {
+    "driver": "mysql",
+    "dsn_file": "/etc/dux/master.dsn",
+    "max_open_conns": 25,
+    "max_idle_conns": 5,
+    "conn_max_lifetime_seconds": 1800,
+    "conn_max_idle_time_seconds": 300
+  },
+  "features": {
+    "discovery": true,
+    "monitoring": false,
+    "deployment": false,
+    "operations": false,
+    "data": false,
+    "automation": false,
+    "self_service": false
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "data": {
+    "items": [
+      {
+        "id": "10000000-0000-4000-8000-000000000002",
+        "idc_id": "10000000-0000-4000-8000-000000000001",
+        "rack_id": "",
+        "name": "redis-host-01",
+        "mode": "shared",
+        "maintenance": false,
+        "status": "approved",
+        "agent_version": "0.1.0-dev",
+        "protocol_major": 1,
+        "protocol_minor": 0,
+        "capabilities": [
+          "discovery"
+        ],
+        "created_at": "2026-12-17T08:00:00Z",
+        "updated_at": "2026-12-18T08:00:00Z",
+        "approved_at": "2026-12-17T08:05:00Z",
+        "approved_by": "10000000-0000-4000-8000-000000000012",
+        "disabled_at": null,
+        "disabled_by": "",
+        "connection": {
+          "status": "online",
+          "online": true,
+          "epoch": 3,
+          "gateway_id": "gateway-1",
+          "last_seen": "2026-12-18T08:00:25Z",
+          "certificate_fingerprint": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4"
+        },
+        "has_runtime_certificate": true
+      }
+    ],
+    "next_cursor": null
+  },
+  "request_id": "req-hosts-01"
+}

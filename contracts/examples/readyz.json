@@ -1,0 +1,32 @@
+{
+  "data": {
+    "ready": true,
+    "role": "all",
+    "roles": ["api", "controller", "worker", "gateway"],
+    "dependencies": {
+      "database": {
+        "status": "ok",
+        "driver": "mysql",
+        "migrations": {
+          "driver": "mysql",
+          "current_version": 1,
+          "latest_version": 1,
+          "applied_count": 1,
+          "pending_count": 0,
+          "compatible": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "migrations": {
+      "driver": "mysql",
+      "current_version": 1,
+      "latest_version": 1,
+      "applied_count": 1,
+      "pending_count": 0,
+      "compatible": true,
+      "reason": "ok"
+    }
+  },
+  "request_id": "req-02"
+}

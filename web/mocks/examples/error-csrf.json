@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "CSRF_INVALID",
+    "message": "missing or invalid CSRF token",
+    "retryable": false
+  },
+  "request_id": "req-csrf-01"
+}

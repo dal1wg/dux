@@ -1,0 +1,52 @@
+{
+  "data": {
+    "id": "30000000-0000-4000-8000-000000000001",
+    "run_id": "20000000-0000-4000-8000-000000000101",
+    "project_id": "",
+    "engine": "redis",
+    "topology": "standalone",
+    "primary_idc_id": "idc-a",
+    "name_suggest": "redis-standalone-host-a",
+    "version": 2,
+    "snapshot_digest": "9f2c1a0b7e4d3c2b1a0f9e8d7c6b5a4938271605f4e3d2c1b0a9988776655443",
+    "status": "reviewed",
+    "review_status": "passed",
+    "review_run_id": "20000000-0000-4000-8000-000000000102",
+    "review_requested_at": "2026-12-18T08:02:00Z",
+    "reviewed_at": "2026-12-18T08:02:05Z",
+    "review_expires_at": "2026-12-18T08:07:05Z",
+    "expires_at": "2026-12-18T08:07:05Z",
+    "members": [
+      {
+        "host_id": "10000000-0000-4000-8000-000000000002",
+        "host_name": "host-a",
+        "idc_id": "idc-a",
+        "endpoint": "127.0.0.1:6379",
+        "probe_addr": "127.0.0.1:6379",
+        "port": 6379,
+        "engine": "redis",
+        "version": "7.2.4",
+        "role": "master",
+        "data_dir": "/var/lib/redis",
+        "completeness": "complete",
+        "observed": true,
+        "observed_at": "2026-12-18T08:02:04Z"
+      }
+    ],
+    "proxies": [],
+    "conflicts": [
+      {
+        "code": "STANDALONE_REQUIRES_DECLARATION",
+        "message": "non-cluster master without online replicas requires explicit standalone confirmation",
+        "blocking": false,
+        "host_ids": ["10000000-0000-4000-8000-000000000002"],
+        "detail": "expected_members must explicitly declare the standalone member"
+      }
+    ],
+    "missing_members": [],
+    "slot_ranges": [],
+    "created_at": "2026-12-18T08:01:10Z",
+    "updated_at": "2026-12-18T08:02:05Z"
+  },
+  "request_id": "req-candidate-01"
+}

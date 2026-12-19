@@ -22,4 +22,21 @@
 
 ## 使用约定
 
-需求以 Spec 的可观察行为为准，字段和状态分别以 REST、Agent 协议和领域状态机为准。任何冲突先按更严格的权限边界停止执行并修正文档。任务中提到的 `cmd/`、`internal/`、`web/`、`contracts/` 等路径是未来实现目标，不是现有源码。所有验收数据均为设计目标或测试输入，不是生产现状。
+已执行的环境测试与覆盖边界见 [2026-12-19 隔离环境测试记录](testing/2026-12-19-lab.md)。
+
+## 构建打包
+
+```bash
+# Linux amd64 前后端与测试
+scripts/build.sh all linux amd64
+
+# Linux amd64 + arm64
+scripts/build.sh all linux amd64,arm64
+
+# PowerShell：Windows amd64
+powershell -ExecutionPolicy Bypass -File scripts/build.ps1 -Target all -Platform windows -Arch amd64
+```
+
+脚本先运行后端测试和前端生成、类型检查、测试与构建，再输出 `dist/dux-<version>.zip`。包内包含 `server/master`、`server/minion`、配置示例、OpenAPI、迁移文件与 `console/dist`。
+
+需求以 Spec 的可观察行为为准，字段和状态分别以 REST、Agent 协议和领域状态机为准。任何冲突先按更严格的权限边界停止执行并修正文档。任务中提到的 `cmd/`、`internal/`、`web/`、`contracts/` 等路径按实施工作树定位。设计目标、试验结果和生产现状必须分开记录。

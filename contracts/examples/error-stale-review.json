@@ -1,0 +1,11 @@
+{
+  "error": {
+    "code": "STALE_REVIEW",
+    "message": "review snapshot version or expiry is stale; recheck is required",
+    "fields": {
+      "version": "stale"
+    },
+    "retryable": false
+  },
+  "request_id": "req-candidate-confirm-02"
+}

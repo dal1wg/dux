@@ -1,0 +1,11 @@
+{
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "candidate has blocking conflicts and cannot be confirmed",
+    "fields": {
+      "conflicts": "CROSS_IDC"
+    },
+    "retryable": false
+  },
+  "request_id": "req-candidate-confirm-03"
+}

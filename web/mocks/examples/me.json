@@ -1,0 +1,38 @@
+{
+  "data": {
+    "user": {
+      "id": "10000000-0000-4000-8000-000000000010",
+      "username": "dba-a",
+      "role": "dba",
+      "must_change_password": false
+    },
+    "actions": [
+      "audit.read",
+      "candidate.confirm",
+      "candidate.read",
+      "candidate.recheck",
+      "cluster.detach",
+      "cluster.read",
+      "discovery.read",
+      "discovery.submit",
+      "host.read",
+      "idc.read",
+      "instance.read",
+      "instance.reconcile",
+      "run.read"
+    ],
+    "scopes": [
+      {
+        "action": "*",
+        "project_id": "",
+        "idc_id": "10000000-0000-4000-8000-000000000001",
+        "target_id": "",
+        "expires_at": null
+      }
+    ],
+    "features": {"discovery": true},
+    "csrf_token": "csrf-redacted-example-token",
+    "expires_at": "2026-12-18T20:00:00Z"
+  },
+  "request_id": "req-me-01"
+}

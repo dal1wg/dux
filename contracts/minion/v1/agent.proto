@@ -1,0 +1,154 @@
+// Master–Minion protocol v1 contract source.
+// Generated Go code lives under internal/proto/minionv1 and must not be edited
+// by hand. Enum zero values are never success outcomes; field numbers are
+// stable once published.
+syntax = "proto3";
+
+package dux.minion.v1;
+
+option go_package = "dux/internal/proto/minion/v1;minionv1";
+
+import "google/protobuf/timestamp.proto";
+
+service AgentService {
+  // Bidirectional control stream opened by the minion.
+  rpc OpenControl(stream AgentFrame) returns (stream MasterFrame);
+  // Independent metrics stream (separate connection/backpressure limits).
+  rpc PushMetrics(stream MetricBatch) returns (stream BatchAck);
+}
+
+message AgentFrame {
+  oneof frame {
+    Hello hello = 1;
+    Heartbeat heartbeat = 2;
+    Accepted accepted = 3;
+    Progress progress = 4;
+    Result result = 5;
+  }
+}
+
+message MasterFrame {
+  oneof frame {
+    Welcome welcome = 1;
+    Reject reject = 2;
+    Dispatch dispatch = 3;
+    ResultAck result_ack = 4;
+  }
+}
+
+message Hello {
+  string host_id = 1;
+  string boot_id = 2;
+  string agent_version = 3;
+  uint32 protocol_major = 4;
+  uint32 protocol_minor = 5;
+  repeated string capabilities = 6;
+  repeated PendingReceipt unacked_receipts = 7;
+}
+
+message PendingReceipt {
+  string result_id = 1;
+  string job_id = 2;
+  uint32 attempt = 3;
+}
+
+message Welcome {
+  string host_id = 1;
+  bool approved = 2;
+  // pending_approval | approved | disabled
+  string host_status = 3;
+  uint64 session_epoch = 4;
+  uint32 heartbeat_interval_seconds = 5;
+  google.protobuf.Timestamp server_time = 6;
+  uint32 offline_timeout_seconds = 7;
+}
+
+message Reject {
+  string code = 1;
+  string reason = 2;
+  bool retryable = 3;
+}
+
+message Heartbeat {
+  uint64 session_epoch = 1;
+  uint64 seq = 2;
+  uint32 active_jobs = 3;
+  uint32 queue_depth = 4;
+  uint64 collection_lag_ms = 5;
+}
+
+message Dispatch {
+  string job_id = 1;
+  uint32 attempt = 2;
+  string action = 3;
+  string params_digest = 4;
+  bytes typed_params = 5;
+  google.protobuf.Timestamp deadline = 6;
+  uint64 resource_fence = 7;
+  uint64 binding_version = 8;
+}
+
+message Accepted {
+  string job_id = 1;
+  uint32 attempt = 2;
+  uint64 seq = 3;
+  string stage = 4;
+  string digest = 5;
+}
+
+message Progress {
+  string job_id = 1;
+  uint32 attempt = 2;
+  uint64 seq = 3;
+  string stage = 4;
+  string digest = 5;
+}
+
+enum JobOutcome {
+  JOB_OUTCOME_UNSPECIFIED = 0;
+  JOB_OUTCOME_SUCCEEDED = 1;
+  JOB_OUTCOME_FAILED = 2;
+  JOB_OUTCOME_UNKNOWN = 3;
+}
+
+message Result {
+  string job_id = 1;
+  uint32 attempt = 2;
+  string params_digest = 3;
+  string result_id = 4;
+  JobOutcome outcome = 5;
+  string error_code = 6;
+  string evidence_digest = 7;
+  bytes result_payload = 8;
+}
+
+message ResultAck {
+  string result_id = 1;
+  bool committed = 2;
+  bool duplicate = 3;
+  string conflict_code = 4;
+}
+
+message MetricBatch {
+  string host_id = 1;
+  uint64 session_epoch = 2;
+  string batch_id = 3;
+  google.protobuf.Timestamp sampled_at = 4;
+  repeated MetricSample samples = 5;
+}
+
+message MetricSample {
+  string resource_id = 1;
+  uint64 binding_version = 2;
+  string metric_family = 3;
+  double value = 4;
+  google.protobuf.Timestamp sampled_at = 5;
+  string host_id = 6;
+}
+
+message BatchAck {
+  string batch_id = 1;
+  bool accepted = 2;
+  string reason = 3;
+  uint64 dropped_batches = 4;
+}
