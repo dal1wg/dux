@@ -9,9 +9,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  backend:
-    name: Backend
+  backend-quality:
+    name: Backend Quality
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,19 +23,32 @@ jobs:
         with:
           go-version-file: go.mod
           cache-dependency-path: go.sum
-      - name: Verify formatting
-        run: gofmt -d $(git ls-files '*.go')
-      - name: Build
-        run: go build ./...
-      - name: Vet
-        run: go vet ./...
-      - name: Unit tests
-        run: go test ./internal/... ./cmd/... -count=1
-      - name: Compile integration tests
-        run: go test ./tests/integration -run '^$' -count=1
+      - name: Format, modules, and vet
+        run: scripts/ci-backend.sh quality
+
+  backend-unit:
+    name: Backend Unit and Coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Run race and coverage tests
+        run: scripts/ci-backend.sh unit
+      - name: Check package coverage
+        run: |
+          go tool cover -func=coverage.out | tail -1
+      - name: Upload coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: coverage.out
+          retention-days: 14
 
   frontend:
-    name: Frontend
+    name: Frontend Test and Coverage
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -49,16 +66,26 @@ jobs:
         run: npm run api:generate
       - name: Typecheck
         run: npm run typecheck
-      - name: Unit tests
-        run: npm run test
+      - name: Verify generated API files
+        run: git diff --exit-code -- web/src/api
+      - name: Test with coverage
+        run: npm run test:coverage
       - name: Build
         run: npm run build
-      - name: Verify no uncommitted generated changes
-        run: git diff --exit-code -- web/src/api
+      - name: Upload coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-coverage
+          path: web/coverage
+          retention-days: 14
 
-  integration-mysql:
-    name: Integration · MySQL 8.4
+  integration:
+    name: Integration · ${{ matrix.database }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [mysql-8-4, postgres-14, postgres-16]
     services:
       mysql:
         image: mysql:8.4
@@ -71,23 +98,8 @@ jobs:
           --health-interval=10s
           --health-timeout=5s
           --health-retries=10
-    env:
-      TEST_DATABASE_URL: mysql://root:dux-ci@127.0.0.1:3306/?timeout=10s&tls=false
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-          cache-dependency-path: go.sum
-      - name: Integration tests
-        run: go test ./tests/integration -count=1 -timeout=12m
-
-  integration-postgres:
-    name: Integration · PostgreSQL 14
-    runs-on: ubuntu-latest
-    services:
       postgres:
-        image: postgres:14
+        image: postgres:${{ matrix.database == 'postgres-14' && '14' || '16' }}
         env:
           POSTGRES_PASSWORD: dux-ci
         ports:
@@ -98,12 +110,37 @@ jobs:
           --health-timeout=5s
           --health-retries=10
     env:
-      TEST_DATABASE_URL: postgres://postgres:dux-ci@127.0.0.1:5432/postgres?sslmode=disable
+      TEST_DATABASE_URL: ${{ matrix.database == 'mysql-8-4' && 'mysql://root:dux-ci@127.0.0.1:3306/?timeout=10s&tls=false' || 'postgres://postgres:dux-ci@127.0.0.1:5432/postgres?sslmode=disable' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
           cache-dependency-path: go.sum
-      - name: Integration tests
-        run: go test ./tests/integration -count=1 -timeout=12m
+      - name: Run integration tests
+        run: go test ./tests/integration -count=1 -timeout=15m
+
+  contract:
+    name: Contract and Packaging
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build Linux binaries
+        run: go build ./cmd/master ./cmd/minion
+      - name: Run OpenAPI contract tests
+        run: go test ./internal/... -run TestOpenAPI -count=1
+      - name: Package frontend
+        run: |
+          cd web
+          npm ci --no-audit --no-fund
+          npm run api:generate
+          npm run build

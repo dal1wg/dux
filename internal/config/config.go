@@ -80,12 +80,12 @@ type ServerConfig struct {
 // DatabaseConfig describes the metadata database. The DSN (which contains
 // credentials) is referenced by file, never stored inline in config.
 type DatabaseConfig struct {
-	Driver                   string `json:"driver"`
-	DSNFile                  string `json:"dsn_file"`
-	MaxOpenConns             int    `json:"max_open_conns"`
-	MaxIdleConns             int    `json:"max_idle_conns"`
-	ConnMaxLifetimeSeconds   int    `json:"conn_max_lifetime_seconds"`
-	ConnMaxIdleTimeSeconds   int    `json:"conn_max_idle_time_seconds"`
+	Driver                 string `json:"driver"`
+	DSNFile                string `json:"dsn_file"`
+	MaxOpenConns           int    `json:"max_open_conns"`
+	MaxIdleConns           int    `json:"max_idle_conns"`
+	ConnMaxLifetimeSeconds int    `json:"conn_max_lifetime_seconds"`
+	ConnMaxIdleTimeSeconds int    `json:"conn_max_idle_time_seconds"`
 }
 
 // FeatureConfig holds capability switches surfaced in /system/status. The

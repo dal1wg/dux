@@ -33,7 +33,7 @@ const (
 	migrationStatusRunning = "running"
 	migrationStatusApplied = "applied"
 
-	mysqlMigrationLockName = "dux_schema_migrations"
+	mysqlMigrationLockName  = "dux_schema_migrations"
 	postgresMigrationLockID = int64(202612170001)
 )
 

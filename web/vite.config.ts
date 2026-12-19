@@ -33,5 +33,18 @@ export default defineConfig({
     css: false,
     restoreMocks: true,
     testTimeout: 15000,
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'lcov', 'json-summary'],
+      reportsDirectory: 'coverage',
+      include: ['src/**/*.{ts,vue}'],
+      exclude: ['src/api/real-schema.ts', 'src/api/mock-schema.ts', 'src/api/schema.ts'],
+      thresholds: {
+        lines: 75,
+        functions: 70,
+        statements: 75,
+        branches: 69,
+      },
+    },
   },
 });

@@ -51,10 +51,10 @@ func GetSessionAuth(ctx context.Context, q DBTX, driver Driver, tokenHash string
 		JOIN role r ON r.id = s.role_id
 		WHERE s.token_hash = ?`)
 	var (
-		sa            SessionAuth
-		revokedAt     sql.NullTime
-		accountDis    int
-		mustChange    int
+		sa         SessionAuth
+		revokedAt  sql.NullTime
+		accountDis int
+		mustChange int
 	)
 	err := q.QueryRowContext(ctx, query, tokenHash).Scan(
 		&sa.Session.TokenHash, &sa.Session.AccountID, &sa.Session.RoleID, &sa.Session.AuthVersion,

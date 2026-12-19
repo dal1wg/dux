@@ -55,50 +55,50 @@ type Rack struct {
 
 // Host is a physical machine. Identity is a generated UUID, never an IP.
 type Host struct {
-	ID             string
-	IDCID          string
-	RackID         string
-	Name           string
-	Mode           string
-	Maintenance    bool
-	Status         string
-	AgentVersion   string
-	ProtocolMajor  int
-	ProtocolMinor  int
-	Capabilities   []string
-	CreatedAt      time.Time
-	UpdatedAt      time.Time
-	ApprovedAt     *time.Time
-	ApprovedBy     string
-	DisabledAt     *time.Time
-	DisabledBy     string
+	ID            string
+	IDCID         string
+	RackID        string
+	Name          string
+	Mode          string
+	Maintenance   bool
+	Status        string
+	AgentVersion  string
+	ProtocolMajor int
+	ProtocolMinor int
+	Capabilities  []string
+	CreatedAt     time.Time
+	UpdatedAt     time.Time
+	ApprovedAt    *time.Time
+	ApprovedBy    string
+	DisabledAt    *time.Time
+	DisabledBy    string
 }
 
 // MinionCertificate is a registered public certificate fingerprint (never a
 // private key).
 type MinionCertificate struct {
-	ID            string
-	HostID        string
-	Fingerprint   string
-	Purpose       string
-	NotBefore     time.Time
-	NotAfter      time.Time
-	RegisteredAt  time.Time
-	RegisteredBy  string
-	RevokedAt     *time.Time
-	RevokedBy     string
+	ID           string
+	HostID       string
+	Fingerprint  string
+	Purpose      string
+	NotBefore    time.Time
+	NotAfter     time.Time
+	RegisteredAt time.Time
+	RegisteredBy string
+	RevokedAt    *time.Time
+	RevokedBy    string
 }
 
 // MinionSession is the single current connection generation for a host.
 type MinionSession struct {
-	HostID                string
+	HostID                 string
 	CertificateFingerprint string
-	Epoch                 int64
-	GatewayID             string
-	LastSeen              time.Time
-	Status                string
-	CreatedAt             time.Time
-	UpdatedAt             time.Time
+	Epoch                  int64
+	GatewayID              string
+	LastSeen               time.Time
+	Status                 string
+	CreatedAt              time.Time
+	UpdatedAt              time.Time
 }
 
 // HostView joins a host with its current session.
@@ -263,11 +263,11 @@ type hostScanRow interface {
 
 func scanHostFields(row hostScanRow) (*Host, error) {
 	var (
-		h          Host
+		h           Host
 		maintenance int
-		approvedAt sql.NullTime
-		disabledAt sql.NullTime
-		caps       string
+		approvedAt  sql.NullTime
+		disabledAt  sql.NullTime
+		caps        string
 	)
 	if err := row.Scan(&h.ID, &h.IDCID, &h.RackID, &h.Name, &h.Mode, &maintenance, &h.Status, &h.AgentVersion, &h.ProtocolMajor, &h.ProtocolMinor, &caps, &h.CreatedAt, &h.UpdatedAt, &approvedAt, &h.ApprovedBy, &disabledAt, &h.DisabledBy); err != nil {
 		return nil, err

@@ -64,8 +64,8 @@ const (
 // Authorization errors. Handlers map ErrForbidden to 403 and, for single
 // resource reads, ErrOutOfScope to 404 to avoid leaking other scopes.
 var (
-	ErrForbidden   = errors.New("access: forbidden")
-	ErrOutOfScope  = errors.New("access: target is outside the authorized scope")
+	ErrForbidden  = errors.New("access: forbidden")
+	ErrOutOfScope = errors.New("access: target is outside the authorized scope")
 )
 
 // Grant binds an action to a scope. Empty fields are wildcards except TargetID

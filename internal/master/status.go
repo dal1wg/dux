@@ -70,8 +70,8 @@ func RolesFor(role string) []string {
 
 // DependencyStatus is the redacted dependency view.
 type DependencyStatus struct {
-	Status     string             `json:"status"`
-	Driver     string             `json:"driver,omitempty"`
+	Status     string              `json:"status"`
+	Driver     string              `json:"driver,omitempty"`
 	Migrations *store.SchemaStatus `json:"migrations,omitempty"`
 }
 

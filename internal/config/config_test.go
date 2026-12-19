@@ -26,10 +26,10 @@ func TestLoadDefaultsAndEnvOverrides(t *testing.T) {
 		"features": {"discovery": true}
 	}`)
 	env := map[string]string{
-		"DUX_SERVER_ROLE":            "api",
-		"DUX_SERVER_LISTEN":          "127.0.0.1:9090",
-		"DUX_FEATURES_MONITORING":    "true",
-		"DUX_DATABASE_DRIVER":        "postgres",
+		"DUX_SERVER_ROLE":         "api",
+		"DUX_SERVER_LISTEN":       "127.0.0.1:9090",
+		"DUX_FEATURES_MONITORING": "true",
+		"DUX_DATABASE_DRIVER":     "postgres",
 	}
 	cfg, err := Load(LoadOptions{
 		Path: cfgPath,

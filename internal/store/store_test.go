@@ -44,11 +44,11 @@ func TestLoadMigrationsParityAndChecksums(t *testing.T) {
 
 func TestParseDriver(t *testing.T) {
 	cases := map[string]Driver{
-		"mysql":       DriverMySQL,
-		"MySQL":       DriverMySQL,
-		" postgres ":  DriverPostgres,
-		"postgresql":  DriverPostgres,
-		"PostgreSQL":  DriverPostgres,
+		"mysql":      DriverMySQL,
+		"MySQL":      DriverMySQL,
+		" postgres ": DriverPostgres,
+		"postgresql": DriverPostgres,
+		"PostgreSQL": DriverPostgres,
 	}
 	for in, want := range cases {
 		got, err := ParseDriver(in)

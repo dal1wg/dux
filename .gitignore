@@ -8,4 +8,6 @@ coverage.*
 dist/
 dist/
 runtimes/
+coverage.out
+coverage/
 .DS_Store
