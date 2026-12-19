@@ -10,4 +10,5 @@ dist/
 runtimes/
 coverage.out
 coverage/
+/coverage
 .DS_Store
